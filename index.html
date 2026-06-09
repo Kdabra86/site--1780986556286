@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Studio — Agence Digitale Créative</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;color:#171717;background:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+nav{position:fixed;top:0;width:100%;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);z-index:100;border-bottom:1px solid #e5e5e5}
+nav .container{display:flex;align-items:center;justify-content:space-between;height:64px}
+nav .logo{font-size:20px;font-weight:700;letter-spacing:-.02em}
+nav .logo span{color:#2563eb}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:#525252;transition:color .2s}
+.nav-links a:hover{color:#2563eb}
+.menu-btn{display:none;background:none;border:none;font-size:24px;cursor:pointer}
+.hero{padding:140px 0 80px;text-align:center;background:linear-gradient(180deg,#f0f4ff 0%,#fff 100%)}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:700;line-height:1.05;letter-spacing:-.03em;margin-bottom:24px}
+.hero h1 span{color:#2563eb}
+.hero p{font-size:18px;color:#525252;max-width:600px;margin:0 auto 40px;font-weight:300}
+.btn{display:inline-block;padding:14px 32px;border-radius:8px;font-size:15px;font-weight:600;transition:all .2s;cursor:pointer;border:none}
+.btn-primary{background:#2563eb;color:#fff}
+.btn-primary:hover{background:#1d4ed8;transform:translateY(-1px)}
+.btn-outline{border:1px solid #d4d4d4;color:#171717;background:#fff;margin-left:12px}
+.btn-outline:hover{border-color:#2563eb;color:#2563eb}
+section{padding:80px 0}
+.section-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:#2563eb;margin-bottom:12px}
+.section-title{font-size:clamp(28px,4vw,40px);font-weight:600;letter-spacing:-.02em;margin-bottom:16px}
+.section-desc{color:#525252;font-size:16px;max-width:560px;font-weight:300}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px;margin-top:48px}
+.service-card{border:1px solid #e5e5e5;border-radius:12px;padding:32px;transition:all .2s}
+.service-card:hover{border-color:#2563eb;box-shadow:0 4px 24px rgba(37,99,235,.08)}
+.service-icon{width:48px;height:48px;background:#eff6ff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px}
+.service-card h3{font-size:18px;font-weight:600;margin-bottom:10px}
+.service-card p{color:#525252;font-size:14px;line-height:1.7}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-grid img{border-radius:12px;width:100%;height:400px;object-fit:cover}
+.about-list{list-style:none;margin-top:24px}
+.about-list li{padding:12px 0;border-bottom:1px solid #f5f5f5;font-size:15px;display:flex;align-items:center;gap:12px}
+.about-list li::before{content:"✓";color:#2563eb;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px;text-align:center}
+.stat-item h3{font-size:36px;font-weight:700;color:#2563eb}
+.stat-item p{font-size:13px;color:#737373;margin-top:4px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.contact-info{display:flex;flex-direction:column;gap:24px;margin-top:32px}
+.contact-item{display:flex;gap:16px;align-items:flex-start}
+.contact-item .icon{width:40px;height:40px;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.contact-item h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.contact-item p{font-size:14px;color:#525252}
+form{display:flex;flex-direction:column;gap:16px}
+form input,form textarea{padding:14px 16px;border:1px solid #d4d4d4;border-radius:8px;font-size:15px;font-family:inherit;transition:border-color .2s;outline:none}
+form input:focus,form textarea:focus{border-color:#2563eb}
+form textarea{resize:vertical;min-height:120px}
+footer{background:#171717;color:#a3a3a3;padding:48px 0 24px;font-size:14px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+footer h4{color:#fff;font-size:14px;font-weight:600;margin-bottom:16px}
+footer ul{list-style:none}
+footer ul li{margin-bottom:8px}
+footer ul a:hover{color:#fff}
+.footer-bottom{border-top:1px solid #262626;padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+@media(max-width:768px){
+.nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:24px;gap:16px;border-bottom:1px solid #e5e5e5}
+.nav-links.active{display:flex}
+.menu-btn{display:block}
+.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+.btn-outline{margin-left:0;margin-top:12px}
+}
+</style>
+<style id="safety">*{opacity:1!important;transform:none!important;visibility:visible!important;animation-delay:0s!important;transition:none!important;}</style></head>
+<body>
+
+<nav>
+<div class="container">
+<a href="#" class="logo">Apex<span>Studio</span></a>
+<ul class="nav-links" id="navLinks">
+<li><a href="#accueil" onclick="closeMenu()">Accueil</a></li>
+<li><a href="#services" onclick="closeMenu()">Services</a></li>
+<li><a href="#apropos" onclick="closeMenu()">À propos</a></li>
+<li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+</ul>
+<button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+</div>
+</nav>
+
+<section class="hero" id="accueil">
+<div class="container">
+<h1>Nous créons des<br>expériences <span>digitales</span><br>qui marquent les esprits</h1>
+<p>Apex Studio accompagne les entreprises ambitieuses dans leur transformation numérique grâce à un design stratégique et des technologies de pointe.</p>
+<a href="#contact" class="btn btn-primary">Démarrer un projet</a>
+<a href="#services" class="btn btn-outline">Découvrir nos services</a>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<p class="section-label">Nos services</p>
+<h2 class="section-title">Des solutions complètes pour votre succès digital</h2>
+<p class="section-desc">Chaque projet est unique. Nous combinons stratégie, créativité et technique pour délivrer des résultats mesurables.</p>
+<div class="services-grid">
+<div class="service-card">
+<div class="service-icon">🎨</div>
+<h3>Direction Artistique & Design UI</h3>
+<p>Nous concevons des identités visuelles fortes et des interfaces utilisateur intuitives qui renforcent votre marque et fidélisent vos utilisateurs. Chaque pixel est pensé pour convertir.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">⚡</div>
+<h3>Développement Web & Mobile</h3>
+<p>Sites vitrines, applications e-commerce, plateformes SaaS ou applications mobiles — notre équipe développe des solutions performantes avec les technologies les plus modernes.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">📈</div>
+<h3>Stratégie & Marketing Digital</h3>
+<p>SEO, référencement payant, réseaux sociaux, content marketing — nous élaborons des stratégies data-driven pour augmenter votre visibilité et générer des leads qualifiés.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">🔧</div>
+<h3>Maintenance & Évolution</h3>
+<p>Votre site doit rester performant et sécurisé. Nous assurons la maintenance continue, les mises à jour technologiques et l'évolution de vos fonctionnalités selon vos besoins.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">🧠</div>
+<h3>UX Research & Conception</h3>
+<p>Nous menons des études utilisateurs approfondies — tests d'utilisabilité, cartes mentales, parcours utilisateurs — pour garantir que votre produit répond aux vrais besoins.</p>
+</div>
+<div class="service-card">
+<div class="service-icon">🚀</div>
+<h3>Lancement & Accompagnement</h3>
+<p>De la phase de conception au lancement, nous vous accompagnons avec un cadre méthodologique rigoureux. Formation de vos équipes et support post-lancement inclus.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="apropos" style="background:#fafafa">
+<div class="container">
+<div class="about-grid">
+<div>
+<img src="https://picsum.photos/seed/apex-team/800/600.jpg" alt="L'équipe Apex Studio">
+</div>
+<div>
+<p class="section-label">À propos de nous</p>
+<h2 class="section-title">Une équipe passionnée au service de votre vision</h2>
+<p class="section-desc" style="margin-bottom:24px">Fondé en 2019 à Lyon, Apex Studio est né de la conviction qu'un bon produit digital commence par une compréhension profonde des enjeux métiers de nos clients.</p>
+<p style="color:#525252;font-size:15px;line-height:1.8;margin-bottom:24px">Notre équipe de 18 professionnels — designers, développeurs, stratèges et chefs de projet — travaille en mode agile pour garantir réactivité, transparence et qualité à chaque étape. Nous avons accompagné plus de 120 entreprises, de la startup en levée de fonds au grand compte en transformation.</p>
+<ul class="about-list">
+<li>Approche sur-mesure, jamais de solutions génériques</li>
+<li>Équipe dédiée avec un interlocuteur unique</li>
+<li>Méthodologie agile avec livraisons itératives</li>
+<li>Transparence totale sur les coûts et les délais</li>
+<li>Engagement sur des indicateurs de performance clairs</li>
+</ul>
+</div>
+</div>
+<div class="stats">
+<div class="stat-item"><h3>120+</h3><p>Projets livrés</p></div>
+<div class="stat-item"><h3>18</h3><p>Experts passionnés</p></div>
+<div class="stat-item"><h3>98%</h3><p>Clients satisfaits</p></div>
+<div class="stat-item"><h3>6 ans</h3><p>D'expérience</p></div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<p class="section-label">Contact</p>
+<h2 class="section-title">Parlons de votre projet</h2>
+<p class="section-desc">Vous avez une idée, un besoin, un défi ? Prenez contact avec nous pour un premier échange gratuit et sans engagement.</p>
+<div class="contact-grid" style="margin-top:48px">
+<div>
+<div class="contact-info">
+<div class="contact-item">
+<div class="icon">📍</div>
+<div><h4>Adresse</h4><p>42 Rue de la République<br>69002 Lyon, France</p></div>
+</div>
+<div class="contact-item">
+<div class="icon">📧</div>
+<div><h4>Email</h4><p>hello@apexstudio.fr</p></div>
+</div>
+<div class="contact-item">
+<div class="icon">📞</div>
+<div><h4>Téléphone</h4><p>+33 4 78 42 15 60</p></div>
+</div>
+<div class="contact-item">
+<div class="icon">🕐</div>
+<div><h4>Horaires</h4><p>Lundi – Vendredi : 9h00 – 18h30</p></div>
+</div>
+</div>
+</div>
+<div>
+<form id="contactForm" onsubmit="handleSubmit(event)">
+<input type="text" placeholder="Votre nom complet" required>
+<input type="email" placeholder="Votre adresse email" required>
+<input type="text" placeholder="Sujet de votre demande" required>
+<textarea placeholder="Décrivez votre projet, vos objectifs, vos contraintes..."></textarea>
+<button type="submit" class="btn btn-primary" style="width:100%;text-align:center">Envoyer le message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<a href="#" class="logo" style="color:#fff;font-size:20px;font-weight:700;display:inline-block;margin-bottom:16px">Apex<span style="color:#2563eb">Studio</span></a>
+<p style="line-height:1.7">Agence digitale créative basée à Lyon. Nous concevons des expériences numériques qui transforment les entreprises et enchantent les utilisateurs.</p>
+</div>
+<div>
+<h4>Navigation</h4>
+<ul>
+<li><a href="#accueil">Accueil</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#apropos">À propos</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</div>
+<div>
+<h4>Services</h4>
+<ul>
+<li>Design UI/UX</li>
+<li>Développement Web</li>
+<li>Applications Mobiles</li>
+<li>Marketing Digital</li>
+</ul>
+</div>
+<div>
+<h4>Coordonnées</h4>
+<ul>
+<li>42 Rue de la République</li>
+<li>69002 Lyon, France</li>
+<li>+33 4 78 42 15 60</li>
+<li>hello@apexstudio.fr</li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2025 Apex Studio. Tous droits réservés. SIRET : 842 719 364 00012</p>
+<p>Conçu avec soin à Lyon 🇫🇷</p>
+</div>
+</div>
+</footer>
+
+<script>
+document.getElementById('menuBtn').addEventListener('click', function() {
+document.getElementById('navLinks').classList.toggle('active');
+});
+function closeMenu() {
+document.getElementById('navLinks').classList.remove('active');
+}
+document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+anchor.addEventListener('click', function(e) {
+e.preventDefault();
+var target = document.querySelector(this.getAttribute('href'));
+if (target) {
+var offset = 64;
+var top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+window.scrollTo({ top: top, behavior: 'smooth' });
+}
+});
+});
+function handleSubmit(e) {
+e.preventDefault();
+var btn = e.target.querySelector('button[type="submit"]');
+btn.textContent = 'Message envoyé ✓';
+btn.style.background = '#16a34a';
+btn.disabled = true;
+setTimeout(function() {
+btn.textContent = 'Envoyer le message';
+btn.style.background = '#2563eb';
+btn.disabled = false;
+e.target.reset();
+}, 3000);
+}
+</script>
+</body>
+</html>
